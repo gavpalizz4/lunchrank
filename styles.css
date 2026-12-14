@@ -1,0 +1,242 @@
+:root {
+  color-scheme: dark;
+  --ink: #f7f1ff;
+  --cream: #130d20;
+  --paper: #211532;
+  --line: #413050;
+  --yellow: #f6d64a;
+  --muted: #b7a9c8;
+  --shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Avenir Next", sans-serif;
+  background:
+    radial-gradient(circle at 8% 8%, rgba(126, 72, 179, 0.24), transparent 25rem),
+    radial-gradient(circle at 90% 90%, rgba(246, 214, 74, 0.08), transparent 22rem),
+    var(--cream);
+}
+
+.app-shell {
+  width: min(1060px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 48px;
+}
+
+.topbar,
+.menu-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar { margin-bottom: 18px; }
+
+.eyebrow {
+  margin: 0 0 2px;
+  color: var(--yellow);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1, h2 { margin: 0; letter-spacing: -0.04em; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+h2 { font-size: 1.35rem; }
+
+.reset-button {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #2b1d3d;
+  color: var(--yellow);
+  padding: 10px 16px;
+  font: 800 0.85rem "Trebuchet MS", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.2);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.reset-button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32); background: #38244f; }
+
+.tier-board {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #1b1228;
+  box-shadow: var(--shadow);
+}
+
+.tier-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  min-height: 88px;
+  border-bottom: 1px solid var(--line);
+}
+.tier-row:last-child { border-bottom: 0; }
+
+.tier-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff9db;
+  border-right: 1px solid rgba(255, 255, 255, 0.09);
+}
+.tier-label strong { font-size: 2.15rem; line-height: 0.95; }
+.tier-label span { margin-top: 5px; font-size: 0.65rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; }
+.tier-s { background: #f6d64a; color: #281d08; }
+.tier-a { background: #d3a82b; color: #281d08; }
+.tier-b { background: #8153ae; }
+.tier-c { background: #603b86; }
+.tier-d { background: #432c5d; }
+
+.tier-dropzone {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  align-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px;
+  transition: background 180ms ease, box-shadow 180ms ease;
+}
+
+.tier-dropzone.drag-over {
+  background: rgba(246, 214, 74, 0.1);
+  box-shadow: inset 0 0 0 3px rgba(246, 214, 74, 0.42);
+}
+
+.menu-panel {
+  margin-top: 18px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(33, 21, 50, 0.94);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
+}
+
+.progress {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+.progress span { color: var(--yellow); font-size: 1.15rem; }
+
+.menu-source {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.menu-source a { color: var(--yellow); font-weight: 800; text-underline-offset: 2px; }
+
+.lunch-bank {
+  min-height: 112px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.lunch-card {
+  position: relative;
+  min-width: 0;
+  min-height: 92px;
+  border: 1px solid #49365e;
+  border-radius: 14px;
+  background: #2a1c3b;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: grab;
+  user-select: none;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24);
+  transition: transform 180ms cubic-bezier(.2,.8,.2,1), box-shadow 180ms ease, opacity 180ms ease;
+}
+.lunch-card:hover {
+  transform: translateY(-5px) rotate(-1deg);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.38);
+}
+.lunch-card.selected {
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 2px rgba(246, 214, 74, 0.35), 0 12px 20px rgba(0, 0, 0, 0.35);
+}
+.lunch-card:active { cursor: grabbing; }
+.lunch-card.dragging { opacity: 0.45; transform: scale(0.92) rotate(4deg); }
+.lunch-card .emoji {
+  font-size: 2.05rem;
+  line-height: 1;
+  filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.32));
+}
+.lunch-card .name {
+  max-width: 96%;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.05;
+}
+.lunch-card:focus-visible,
+.tier-choice:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+.tier-choices {
+  display: flex;
+  justify-content: center;
+  gap: 3px;
+  margin-top: 2px;
+}
+.tier-dropzone .tier-choices { display: none; }
+.tier-choice {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid #59466d;
+  border-radius: 6px;
+  background: #39284d;
+  color: #e9dff5;
+  font: 900 0.65rem "Trebuchet MS", sans-serif;
+  cursor: pointer;
+  transition: transform 140ms ease, background 140ms ease, color 140ms ease;
+}
+.tier-choice:hover {
+  transform: translateY(-2px) scale(1.08);
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #211532;
+}
+.rank-pop {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 20;
+  transform: translate(-50%, 30px) scale(0.8);
+  border-radius: 999px;
+  background: var(--yellow);
+  color: #211532;
+  padding: 11px 18px;
+  font-size: 0.82rem;
+  font-weight: 900;
+  opacity: 0;
+  pointer-events: none;
+  transition: 220ms ease;
+}
+.rank-pop.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+
+@media (max-width: 760px) {
+  .app-shell { width: min(100% - 20px, 1060px); padding-top: 18px; }
+  .tier-row { grid-template-columns: 64px minmax(0, 1fr); min-height: 78px; }
+  .tier-label strong { font-size: 1.65rem; }
+  .tier-label span { display: none; }
+  .tier-dropzone { padding: 7px; gap: 5px; }
+  .lunch-bank { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lunch-card { min-height: 86px; }
+}

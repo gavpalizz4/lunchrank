@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Waukee High Lunch Ranker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Cafeteria challenge · Waukee High</p>
+          <h1>Lunch Ranker</h1>
+        </div>
+        <button class="reset-button" id="resetButton" type="button" aria-label="Reset tier list">
+          <span aria-hidden="true">↻</span> Reset
+        </button>
+      </header>
+
+      <section class="tier-board" id="tierBoard" aria-label="Lunch tier list">
+        <div class="tier-row" data-tier="S">
+          <div class="tier-label tier-s"><strong>S</strong><span>Supreme</span></div>
+          <div class="tier-dropzone" aria-label="S tier"></div>
+        </div>
+        <div class="tier-row" data-tier="A">
+          <div class="tier-label tier-a"><strong>A</strong><span>Awesome</span></div>
+          <div class="tier-dropzone" aria-label="A tier"></div>
+        </div>
+        <div class="tier-row" data-tier="B">
+          <div class="tier-label tier-b"><strong>B</strong><span>Pretty good</span></div>
+          <div class="tier-dropzone" aria-label="B tier"></div>
+        </div>
+        <div class="tier-row" data-tier="C">
+          <div class="tier-label tier-c"><strong>C</strong><span>Mid meal</span></div>
+          <div class="tier-dropzone" aria-label="C tier"></div>
+        </div>
+        <div class="tier-row" data-tier="D">
+          <div class="tier-label tier-d"><strong>D</strong><span>Skip it</span></div>
+          <div class="tier-dropzone" aria-label="D tier"></div>
+        </div>
+      </section>
+
+      <section class="menu-panel">
+        <div class="menu-heading">
+          <div>
+            <p class="eyebrow">Waukee High School · Lunch entrées</p>
+            <h2>December menu</h2>
+          </div>
+          <div class="progress" aria-live="polite">
+            <span id="rankedCount">0</span>/<span id="totalCount">35</span> ranked
+          </div>
+        </div>
+        <p class="menu-source">Unique main items · <a href="https://www.schoolcafe.com/menus/0" target="_blank" rel="noreferrer">Source: SchoolCafe</a></p>
+        <div class="lunch-bank" id="lunchBank" aria-label="Unranked Waukee High lunch entrées"></div>
+      </section>
+    </main>
+
+    <div class="rank-pop" id="rankPop" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
